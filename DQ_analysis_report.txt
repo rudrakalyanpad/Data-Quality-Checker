@@ -1,0 +1,155 @@
+Successfully loaded the dataset from C:\Users\rudra\Downloads\practise\Online Retail.xlsx
+--- Data Quality Report ---
+
+--- Initial Data Inspection ---
+
+-- First 5 Rows (Head) --
+  InvoiceNo StockCode  ... CustomerID         Country
+0    536365    85123A  ...    17850.0  United Kingdom
+1    536365     71053  ...    17850.0  United Kingdom
+2    536365    84406B  ...    17850.0  United Kingdom
+3    536365    84029G  ...    17850.0  United Kingdom
+4    536365    84029E  ...    17850.0  United Kingdom
+
+[5 rows x 8 columns]
+
+-- Last 5 Rows (Tail) --
+       InvoiceNo StockCode  ... CustomerID  Country
+541904    581587     22613  ...    12680.0   France
+541905    581587     22899  ...    12680.0   France
+541906    581587     23254  ...    12680.0   France
+541907    581587     23255  ...    12680.0   France
+541908    581587     22138  ...    12680.0   France
+
+[5 rows x 8 columns]
+
+-- DataFrame Info --
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 541909 entries, 0 to 541908
+Data columns (total 8 columns):
+ #   Column       Non-Null Count   Dtype         
+---  ------       --------------   -----         
+ 0   InvoiceNo    541909 non-null  object        
+ 1   StockCode    541909 non-null  object        
+ 2   Description  540455 non-null  object        
+ 3   Quantity     541909 non-null  int64         
+ 4   InvoiceDate  541909 non-null  datetime64[ns]
+ 5   UnitPrice    541909 non-null  float64       
+ 6   CustomerID   406829 non-null  float64       
+ 7   Country      541909 non-null  object        
+dtypes: datetime64[ns](1), float64(2), int64(1), object(4)
+memory usage: 33.1+ MB
+
+
+--- DataFrame Overview ---
+Shape (rows, columns): (541909, 8)
+Memory Usage: 132310571 bytes
+
+--- Null Value Check ---
+Column 'Description': 1454 null values
+Column 'CustomerID': 135080 null values
+
+--- Duplicate Row Check ---
+Total duplicate rows: 5268
+
+--- Data Type Summary ---
+Column 'InvoiceNo': object
+Column 'StockCode': object
+Column 'Description': object
+Column 'Quantity': int64
+Column 'InvoiceDate': datetime64[ns]
+Column 'UnitPrice': float64
+Column 'CustomerID': float64
+Column 'Country': object
+
+--- Numeric Column Summary ---
+-- Descriptive Statistics --
+            Quantity      UnitPrice     CustomerID
+count  541909.000000  541909.000000  406829.000000
+mean        9.552250       4.611114   15287.690570
+std       218.081158      96.759853    1713.600303
+min    -80995.000000  -11062.060000   12346.000000
+25%         1.000000       1.250000   13953.000000
+50%         3.000000       2.080000   15152.000000
+75%        10.000000       4.130000   16791.000000
+max     80995.000000   38970.000000   18287.000000
+
+-- Skewness --
+Quantity       -0.264076
+UnitPrice     186.506972
+CustomerID      0.029835
+dtype: float64
+
+-- Kurtosis --
+Quantity      119769.160031
+UnitPrice      59005.719097
+CustomerID        -1.179982
+dtype: float64
+
+--- Correlation Matrix ---
+            Quantity  UnitPrice  CustomerID
+Quantity    1.000000  -0.001235    -0.00360
+UnitPrice  -0.001235   1.000000    -0.00456
+CustomerID -0.003600  -0.004560     1.00000
+
+--- Outlier Detection (IQR Method) ---
+Column 'Quantity': Found 58619 potential outliers.
+Column 'UnitPrice': Found 39627 potential outliers.
+Column 'CustomerID': No significant outliers detected.
+
+--- Categorical Column Summary ---
+
+-- Column: InvoiceNo --
+Number of unique values: 25900
+Value Counts (Top 5):
+InvoiceNo
+573585    1114
+581219     749
+581492     731
+580729     721
+558475     705
+Name: count, dtype: int64
+
+-- Column: StockCode --
+Number of unique values: 4070
+Value Counts (Top 5):
+StockCode
+85123A    2313
+22423     2203
+85099B    2159
+47566     1727
+20725     1639
+Name: count, dtype: int64
+
+-- Column: Description --
+Number of unique values: 4223
+Value Counts (Top 5):
+Description
+WHITE HANGING HEART T-LIGHT HOLDER    2369
+REGENCY CAKESTAND 3 TIER              2200
+JUMBO BAG RED RETROSPOT               2159
+PARTY BUNTING                         1727
+LUNCH BAG RED RETROSPOT               1638
+Name: count, dtype: int64
+
+-- Column: Country --
+Number of unique values: 38
+Value Counts (Top 5):
+Country
+United Kingdom    495478
+Germany             9495
+France              8557
+EIRE                8196
+Spain               2533
+Name: count, dtype: int64
+
+--- Time-Series Summary ---
+Found datetime column: 'InvoiceDate'
+Date Range: 2010-12-01 08:26:00 to 2011-12-09 12:50:00
+
+-- Transactions per Year --
+InvoiceDate
+2010     42481
+2011    499428
+Name: count, dtype: int64
+--- End of Report ---
